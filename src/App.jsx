@@ -1,26 +1,27 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Body from "./components/Body";
-import Login from "./components/Login";
-import store from "./utils/store";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Provider } from "react-redux";
-import Profile from "./components/Profile";
+import Body from "./components/Body";
 import Feed from "./components/Feed";
+import Login from "./components/Login";
+import Profile from "./components/Profile";
+import store from "./utils/store";
+import { ROUTES } from "./utils/constants";
 
-function App() {
+const App = () => {
   return (
     <Provider store={store}>
-      <BrowserRouter basename="/">
+      <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Body />}>
-            <Route path="/" element={<Feed />}></Route>
-            <Route path="/login" element={<Login />}></Route>
-            <Route path="/profile" element={<Profile />}></Route>
-            <Route path="/feed" element={<Feed />}></Route>
+          <Route path={ROUTES.home} element={<Body />}>
+            <Route index element={<Feed />} />
+            <Route path={ROUTES.feed} element={<Feed />} />
+            <Route path={ROUTES.login} element={<Login />} />
+            <Route path={ROUTES.profile} element={<Profile />} />
           </Route>
         </Routes>
       </BrowserRouter>
     </Provider>
   );
-}
+};
 
 export default App;

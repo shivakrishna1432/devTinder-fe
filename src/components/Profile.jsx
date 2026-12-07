@@ -1,7 +1,9 @@
-import React from "react";
+import { useSelector } from "react-redux";
+import EditProfile from "./EditProfile";
 
 const Profile = () => {
-  return <div>Profile</div>;
+  const user = useSelector((state) => state.user.user);
+  return <EditProfile user={user} />;
 };
 
 export default Profile;
