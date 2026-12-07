@@ -4,6 +4,7 @@ import { useDispatch } from "react-redux";
 import { addUser } from "../utils/userSlice";
 import { useNavigate } from "react-router-dom";
 import LoadingSpinner from "./LoadingSpinner";
+import { BASE_URL } from "../utils/constants";
 
 const Login = () => {
   const dispatch = useDispatch();
@@ -18,15 +19,15 @@ const Login = () => {
       setLoading(true);
 
       const res = await axios.post(
-        "http://localhost:7777/login",
+        `${BASE_URL}/login`,
         { email, password },
         { withCredentials: true },
       );
 
       dispatch(addUser(res?.data?.user));
-      navigate("/profile");
+      navigate("/feed");
     } catch (e) {
-      setError(e.response?.data?.message);
+      setError(e.response?.data?.message || "Something went wrong!");
     } finally {
       setLoading(false);
     }
@@ -36,7 +37,11 @@ const Login = () => {
       <div className="card card-border bg-base-200 w-96">
         <div className="card-body">
           <h2 className="card-title justify-center text-2xl">Login</h2>
-          {error && <span className="text-center font-semibold text-red-400">{error}</span>}
+          {error && (
+            <span className="text-center font-semibold text-red-400">
+              {error}
+            </span>
+          )}
           <fieldset className="fieldset gap-4">
             <div>
               <label className="label font-bold mb-1" htmlFor="email">
