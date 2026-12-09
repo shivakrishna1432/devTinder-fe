@@ -6,7 +6,7 @@ export const API_ENDPOINTS = {
   profile: "/profile/view",
   EditProfile: "/profile/edit",
   feed: "/feed",
-  connection: "/user/connections",
+  connections: "/user/connections",
   requests: "/user/requests/received",
   getRequests: "/user/requests/received",
 };

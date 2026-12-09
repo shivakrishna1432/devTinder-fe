@@ -98,6 +98,9 @@ const Navbar = () => {
                   <Link to="/requests/received">Requests</Link>
                 </li>
                 <li>
+                  <Link to="/connections">Connections</Link>
+                </li>
+                <li>
                   <button
                     type="button"
                     onClick={handleLogout}

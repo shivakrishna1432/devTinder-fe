@@ -3,7 +3,7 @@ import { createSlice } from "@reduxjs/toolkit";
 const connectionSlice = createSlice({
   name: "connections",
   initialState: {
-    connections: null,
+    connections: [],
   },
   reducers: {
     addConnections: (state, action) => {
