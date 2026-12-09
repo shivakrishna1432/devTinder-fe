@@ -1,16 +1,40 @@
-# React + Vite
+# DevTinder
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A React frontend for discovering developers, managing connection requests, and
+building a public profile.
 
-Currently, two official plugins are available:
+## Project structure
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```text
+src/
+  app/                 App routes and Redux store
+  components/
+    layout/            Navigation, application shell, and footer
+    shared/            Reusable cards, page states, spinner, and theme toggle
+  features/
+    auth/               Sign-in, sign-up, route guards, and user state
+    connections/        Connections page and state
+    discovery/          Feed page, feed actions, and state
+    profile/            Profile editor and live preview
+    requests/           Incoming requests and review actions
+  hooks/                Reusable data-loading hooks
+  lib/                  API client, constants, and shared helpers
+  main.jsx
+```
 
-## React Compiler
+`@/` imports resolve to `src/`. Feature-specific UI and Redux state live
+together; layout and generic UI are shared.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Development
 
-## Expanding the Oxlint configuration
+```sh
+npm install
+npm run dev
+npm run lint
+npm run build
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+The API base URL and endpoint paths are configured in
+[`src/lib/constants.js`](src/lib/constants.js). The frontend expects the
+backend to provide the corresponding auth, profile, feed, request, and
+connection endpoints.

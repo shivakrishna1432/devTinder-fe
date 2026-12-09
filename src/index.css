@@ -1,2 +1,96 @@
 @import "tailwindcss";
 @plugin "daisyui";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --color-brand: #6d4aff;
+  --color-brand-dark: #5235da;
+  --animate-card-arrive: card-arrive 380ms cubic-bezier(.2,.8,.2,1) both;
+  --animate-card-dismiss: card-dismiss 320ms cubic-bezier(.5,0,.8,.4) forwards;
+}
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --ink: #172235;
+  --muted: #6d788b;
+  --line: #e6e9f1;
+  --surface: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: #f7f8fc;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 87% 3%, rgba(221, 214, 255, 0.28), transparent 28rem),
+    #f7f8fc;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #edf0fa;
+  --muted: #a4aec1;
+  --line: #31394a;
+  --surface: #1d2534;
+  background: #111724;
+}
+
+html[data-theme="dark"] body {
+  background:
+    radial-gradient(ellipse at 87% 3%, rgba(80, 63, 151, 0.2), transparent 28rem),
+    #111724;
+}
+
+body, button, input, textarea, select {
+  font-family: inherit;
+}
+
+button, a, input, textarea, select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 3px solid rgba(109, 74, 255, 0.32);
+  outline-offset: 3px;
+}
+
+#root {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+@keyframes card-arrive {
+  from { opacity: 0; transform: translateY(14px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes card-dismiss {
+  to { opacity: 0; transform: translateX(52px) rotate(3deg) scale(.96); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
