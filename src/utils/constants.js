@@ -6,6 +6,9 @@ export const API_ENDPOINTS = {
   profile: "/profile/view",
   EditProfile: "/profile/edit",
   feed: "/feed",
+  connection: "/user/connections",
+  requests: "/user/requests/received",
+  getRequests: "/user/requests/received",
 };
 
 export const ROUTES = {
@@ -13,4 +16,6 @@ export const ROUTES = {
   feed: "/feed",
   login: "/login",
   profile: "/profile",
+  connections: "/connections",
+  requests: "/requests/received",
 };

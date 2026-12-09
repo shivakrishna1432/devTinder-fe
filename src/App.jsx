@@ -6,6 +6,8 @@ import Login from "./components/Login";
 import Profile from "./components/Profile";
 import store from "./utils/store";
 import { ROUTES } from "./utils/constants";
+import Connections from "./components/Connections";
+import Requests from "./components/Requests";
 
 const App = () => {
   return (
@@ -17,6 +19,8 @@ const App = () => {
             <Route path={ROUTES.feed} element={<Feed />} />
             <Route path={ROUTES.login} element={<Login />} />
             <Route path={ROUTES.profile} element={<Profile />} />
+            <Route path={ROUTES.connections} element={<Connections />}></Route>
+            <Route path={ROUTES.requests} element={<Requests />}></Route>
           </Route>
         </Routes>
       </BrowserRouter>

@@ -12,7 +12,6 @@ const Feed = () => {
   const getFeed = async () => {
     try {
       const res = await api.get(API_ENDPOINTS.feed);
-      console.log(res.data.data);
       dispatch(addFeed(res?.data?.data));
     } catch (e) {
       console.log(e);
@@ -22,7 +21,10 @@ const Feed = () => {
     getFeed();
   }, []);
 
-  if (!feed) return null;
+  if (!feed) return;
+
+  if (feed.length <= 0)
+    return <h1 className="flex justify-center my-10">No new users found!</h1>;
 
   return (
     <>

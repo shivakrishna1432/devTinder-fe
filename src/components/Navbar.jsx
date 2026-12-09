@@ -25,7 +25,9 @@ const Navbar = () => {
       dispatch(removeUser());
       navigate(ROUTES.login, { replace: true });
     } catch (e) {
-      setLogoutError(getApiErrorMessage(e, "Unable to log out. Please try again."));
+      setLogoutError(
+        getApiErrorMessage(e, "Unable to log out. Please try again."),
+      );
     } finally {
       setIsLoggingOut(false);
     }
@@ -91,6 +93,9 @@ const Navbar = () => {
                 </li>
                 <li>
                   <Link to="/profile">Edit profile</Link>
+                </li>
+                <li>
+                  <Link to="/requests/received">Requests</Link>
                 </li>
                 <li>
                   <button
