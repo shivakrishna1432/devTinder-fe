@@ -90,7 +90,7 @@ const Navbar = () => {
                   </span>
                 </li>
                 <li>
-                  <Link to="/profile/edit">Edit profile</Link>
+                  <Link to="/profile">Edit profile</Link>
                 </li>
                 <li>
                   <button

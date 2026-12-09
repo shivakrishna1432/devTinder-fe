@@ -32,7 +32,7 @@ const EditProfileForm = ({ user }) => {
     setMessage(null);
 
     try {
-      const res = await api.patch(API_ENDPOINTS.editProfile, userData);
+      const res = await api.patch(API_ENDPOINTS.EditProfile, userData);
       dispatch(addUser(res.data?.user || { ...user, ...userData }));
       setMessage({
         type: "success",
