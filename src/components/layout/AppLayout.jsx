@@ -24,7 +24,7 @@ const AppLayout = () => {
         const { data } = await api.get(API_ENDPOINTS.profile, {
           signal: controller.signal,
         });
-        dispatch(addUser(data));
+        dispatch(addUser(data.data));
       } catch (error) {
         if (controller.signal.aborted) return;
 
@@ -50,7 +50,10 @@ const AppLayout = () => {
     <>
       <Navbar />
       {sessionError && !user && (
-        <div className="alert alert-warning mx-auto my-3 max-w-7xl" role="status">
+        <div
+          className="alert alert-warning mx-auto my-3 max-w-7xl"
+          role="status"
+        >
           {sessionError}
         </div>
       )}
