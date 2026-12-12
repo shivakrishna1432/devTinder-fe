@@ -36,22 +36,28 @@ const AuthPage = ({ initialMode = "login" }) => {
     try {
       const { data } = await api.post(
         isSignup ? API_ENDPOINTS.signup : API_ENDPOINTS.login,
-        isSignup ? formData : { email: formData.email, password: formData.password },
+        isSignup
+          ? formData
+          : { email: formData.email, password: formData.password },
       );
+
+      if (isSignup) {
+        // Registration succeeded, but user is not authenticated yet.
+        navigate(ROUTES.login, { replace: true });
+        return;
+      }
+
       const user = data?.user || data?.data;
 
       if (!user || typeof user !== "object") {
         throw new Error("The server did not return your account details.");
       }
 
-      if (isSignup) {
-        dispatch(addSignupUser(user));
-      } else {
-        dispatch(addUser(user));
-        navigate(location.state?.from?.pathname || ROUTES.feed, {
-          replace: true,
-        });
-      }
+      dispatch(addUser(user));
+
+      navigate(location.state?.from?.pathname || ROUTES.feed, {
+        replace: true,
+      });
     } catch (submitError) {
       setError(
         getApiErrorMessage(
@@ -78,7 +84,9 @@ const AuthPage = ({ initialMode = "login" }) => {
           Dev<span className="text-[#b7aaff]">Tinder</span>
         </Link>
         <div>
-          <p className={`${EYEBROW_CLASSES} text-[#bdb1ff]`}>A better way to build together</p>
+          <p className={`${EYEBROW_CLASSES} text-[#bdb1ff]`}>
+            A better way to build together
+          </p>
           <h1 className="m-0 max-w-[570px] text-[clamp(2.4rem,4vw,3.8rem)] font-extrabold leading-[1.05] tracking-[-.075em] text-white max-[680px]:text-[2.4rem]">
             Meet people who make your next idea possible.
           </h1>
@@ -88,15 +96,28 @@ const AuthPage = ({ initialMode = "login" }) => {
           </p>
         </div>
         <div className="flex items-center gap-[13px] text-[.85rem] text-[#e5e2f5] max-[680px]:text-[.78rem]">
-          <span className="grid size-9 place-items-center rounded-xl border border-white/20 bg-white/10 text-[#d1c6ff]" aria-hidden="true">✦</span>
+          <span
+            className="grid size-9 place-items-center rounded-xl border border-white/20 bg-white/10 text-[#d1c6ff]"
+            aria-hidden="true"
+          >
+            ✦
+          </span>
           <p className="m-0">Good things happen when great builders connect.</p>
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-[460px] self-center py-5 max-[680px]:max-w-full max-[680px]:px-[2px] max-[680px]:py-[10px]" aria-labelledby="auth-title">
+      <section
+        className="mx-auto w-full max-w-[460px] self-center py-5 max-[680px]:max-w-full max-[680px]:px-[2px] max-[680px]:py-[10px]"
+        aria-labelledby="auth-title"
+      >
         <div>
-          <p className={EYEBROW_CLASSES}>{isSignup ? "Your next chapter starts here" : "Welcome back"}</p>
-          <h2 id="auth-title" className="m-0 text-[2rem] font-extrabold tracking-[-.055em] text-[var(--ink)] max-[680px]:text-[1.72rem]">
+          <p className={EYEBROW_CLASSES}>
+            {isSignup ? "Your next chapter starts here" : "Welcome back"}
+          </p>
+          <h2
+            id="auth-title"
+            className="m-0 text-[2rem] font-extrabold tracking-[-.055em] text-[var(--ink)] max-[680px]:text-[1.72rem]"
+          >
             {isSignup ? "Create your account" : "Sign in to DevTinder"}
           </h2>
           <p className="mt-[9px] text-[.91rem] leading-[1.6] text-[var(--muted)]">
@@ -106,7 +127,11 @@ const AuthPage = ({ initialMode = "login" }) => {
           </p>
         </div>
 
-        <div className="my-[27px] grid grid-cols-2 gap-[5px] rounded-xl border border-[#ececf4] bg-[#f0f1f7] p-1 dark:border-[#333c4f] dark:bg-[#1c2534]" role="tablist" aria-label="Account access">
+        <div
+          className="my-[27px] grid grid-cols-2 gap-[5px] rounded-xl border border-[#ececf4] bg-[#f0f1f7] p-1 dark:border-[#333c4f] dark:bg-[#1c2534]"
+          role="tablist"
+          aria-label="Account access"
+        >
           <Link
             to={ROUTES.login}
             role="tab"
@@ -134,15 +159,22 @@ const AuthPage = ({ initialMode = "login" }) => {
         </div>
 
         {error && (
-          <div className={`${FEEDBACK_CLASSES.base} ${FEEDBACK_CLASSES.error}`} role="alert">
-            <span className={FEEDBACK_CLASSES.icon} aria-hidden="true">!</span>
+          <div
+            className={`${FEEDBACK_CLASSES.base} ${FEEDBACK_CLASSES.error}`}
+            role="alert"
+          >
+            <span className={FEEDBACK_CLASSES.icon} aria-hidden="true">
+              !
+            </span>
             <p>{error}</p>
           </div>
-
         )}
 
         <form onSubmit={handleSubmit}>
-          <fieldset className="m-0 grid min-w-0 gap-[17px] border-0 p-0" disabled={loading}>
+          <fieldset
+            className="m-0 grid min-w-0 gap-[17px] border-0 p-0"
+            disabled={loading}
+          >
             {isSignup && (
               <div className="grid grid-cols-2 gap-[13px] max-[380px]:grid-cols-1">
                 <label className={FORM_LABEL_CLASSES}>
@@ -156,7 +188,10 @@ const AuthPage = ({ initialMode = "login" }) => {
                     required
                     value={formData.firstName}
                     onChange={(event) => {
-                      setFormData({ ...formData, firstName: event.target.value });
+                      setFormData({
+                        ...formData,
+                        firstName: event.target.value,
+                      });
                       setError(null);
                     }}
                   />
@@ -172,7 +207,10 @@ const AuthPage = ({ initialMode = "login" }) => {
                     required
                     value={formData.lastName}
                     onChange={(event) => {
-                      setFormData({ ...formData, lastName: event.target.value });
+                      setFormData({
+                        ...formData,
+                        lastName: event.target.value,
+                      });
                       setError(null);
                     }}
                   />
@@ -212,22 +250,31 @@ const AuthPage = ({ initialMode = "login" }) => {
                 }}
               />
             </label>
-            </fieldset>
+          </fieldset>
 
-            <button
-              type="submit"
-              className={`${BUTTON_CLASSES.primary} mt-[21px] w-full`}
-              disabled={loading}
-            >
-              {loading && <LoadingSpinner label={isSignup ? "Creating account" : "Signing in"} />}
-              {loading
-                ? isSignup ? "Creating account..." : "Signing in..."
-                : isSignup ? "Create account" : "Sign in"}
-              {!loading && <span aria-hidden="true">→</span>}
-            </button>
+          <button
+            type="submit"
+            className={`${BUTTON_CLASSES.primary} mt-[21px] w-full`}
+            disabled={loading}
+          >
+            {loading && (
+              <LoadingSpinner
+                label={isSignup ? "Creating account" : "Signing in"}
+              />
+            )}
+            {loading
+              ? isSignup
+                ? "Creating account..."
+                : "Signing in..."
+              : isSignup
+                ? "Create account"
+                : "Sign in"}
+            {!loading && <span aria-hidden="true">→</span>}
+          </button>
         </form>
         <p className="mt-[18px] text-center text-[.72rem] leading-[1.6] text-[#9299a7]">
-          By continuing, you agree to keep this community kind, curious, and collaborative.
+          By continuing, you agree to keep this community kind, curious, and
+          collaborative.
         </p>
       </section>
     </main>
