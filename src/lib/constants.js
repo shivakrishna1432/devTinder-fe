@@ -21,4 +21,9 @@ export const ROUTES = {
   profile: "/profile",
   connections: "/connections",
   requests: "/requests/received",
+  about: "/about",
+  privacy: "/privacy-policy",
+  terms: "/terms-and-conditions",
+  refunds: "/refund-policy",
+  pricing: "/pricing",
 };

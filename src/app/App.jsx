@@ -9,6 +9,7 @@ import { ROUTES } from "@/lib/constants";
 import ConnectionsPage from "@/features/connections/ConnectionsPage";
 import RequestsPage from "@/features/requests/RequestsPage";
 import RouteGuard from "@/features/auth/RouteGuard";
+import PublicInfoPage from "@/features/legal/PublicInfoPage";
 
 const App = () => {
   return (
@@ -17,6 +18,27 @@ const App = () => {
         <Routes>
           <Route path={ROUTES.home} element={<AppLayout />}>
             <Route index element={<FeedPage />} />
+            <Route
+              path={ROUTES.about}
+              element={<PublicInfoPage page="about" />}
+            />
+            <Route
+              path={ROUTES.pricing}
+              element={<PublicInfoPage page="pricing" />}
+            />
+            <Route
+              path={ROUTES.privacy}
+              element={<PublicInfoPage page="privacy" />}
+            />
+            <Route
+              path={ROUTES.terms}
+              element={<PublicInfoPage page="terms" />}
+            />
+            <Route
+              path={ROUTES.refunds}
+              element={<PublicInfoPage page="refunds" />}
+            />
+
             <Route element={<RouteGuard publicOnly />}>
               <Route
                 path={ROUTES.login}
