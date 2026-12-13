@@ -25,11 +25,17 @@ const RequestsPage = () => {
       <section className="mb-[38px] flex items-end justify-between gap-6 max-[680px]:mb-7 max-[680px]:items-start max-[680px]:flex-col">
         <div>
           <p className={EYEBROW_CLASSES}>Good things are growing</p>
-          <h1 className="m-0 text-[clamp(2rem,4vw,3rem)] font-extrabold leading-[1.1] tracking-[-.065em] text-[var(--ink)] max-[680px]:text-[2.25rem]">Connection requests.</h1>
-          <p className="mt-[11px] text-[.94rem] text-[var(--muted)]">Take a moment to meet the people who want to build with you.</p>
+          <h1 className="m-0 text-[clamp(2rem,4vw,3rem)] font-extrabold leading-[1.1] tracking-[-.065em] text-[var(--ink)] max-[680px]:text-[2.25rem]">
+            Connection requests.
+          </h1>
+          <p className="mt-[11px] text-[.94rem] text-[var(--muted)]">
+            Take a moment to meet the people who want to build with you.
+          </p>
         </div>
         {!loading && !error && requests.length > 0 && (
-          <div className="rounded-full border border-[#e7e1ff] bg-[#f3f0ff] px-[13px] py-[9px] text-[.76rem] font-bold text-[#5845ae] dark:border-[#433a69] dark:bg-[#28243d] dark:text-[#c3b6ff]">{requests.length} waiting for you</div>
+          <div className="rounded-full border border-[#e7e1ff] bg-[#f3f0ff] px-[13px] py-[9px] text-[.76rem] font-bold text-[#5845ae] dark:border-[#433a69] dark:bg-[#28243d] dark:text-[#c3b6ff]">
+            {requests.length} waiting for you
+          </div>
         )}
       </section>
       {loading || error || requests.length === 0 ? (
@@ -41,13 +47,23 @@ const RequestsPage = () => {
           onRetry={retry}
         />
       ) : (
-        <section className="grid grid-cols-[minmax(0,1fr)_minmax(300px,390px)] items-center justify-items-center gap-8 max-[850px]:grid-cols-1" aria-label="Connection requests">
+        <section
+          className="grid grid-cols-[minmax(0,1fr)_minmax(300px,390px)] items-center justify-items-center gap-8 max-[850px]:grid-cols-1"
+          aria-label="Connection requests"
+        >
           <div className="w-full max-w-[490px] rounded-[20px] border border-[#e9e5fb] bg-[linear-gradient(145deg,#fff,#f8f6ff)] p-7 dark:border-[#36314f] dark:bg-[linear-gradient(145deg,#202537,#24243a)] max-[680px]:p-5">
-            <span className="text-[.68rem] font-extrabold tracking-[.14em] text-brand">YOUR NEXT CONNECTION</span>
-            <h2 className="mb-0 mt-3 text-[clamp(1.6rem,3vw,2.2rem)] font-extrabold leading-[1.12] tracking-[-.055em] text-[var(--ink)]">Every connection begins with a yes.</h2>
-            <p className="mb-0 mt-3 text-[.88rem] leading-[1.7] text-[var(--muted)]">Review the profile, then accept to open the door or reject to move on.</p>
+            <span className="text-[.68rem] font-extrabold tracking-[.14em] text-brand">
+              YOUR NEXT CONNECTION
+            </span>
+            <h2 className="mb-0 mt-3 text-[clamp(1.6rem,3vw,2.2rem)] font-extrabold leading-[1.12] tracking-[-.055em] text-[var(--ink)]">
+              Every connection begins with a yes.
+            </h2>
+            <p className="mb-0 mt-3 text-[.88rem] leading-[1.7] text-[var(--muted)]">
+              Review the profile, then accept to open the door or reject to move
+              on.
+            </p>
           </div>
-          <RequestCard user={requests[0]} />
+          <RequestCard user={requests[0]} key={requests[0]._id} />
         </section>
       )}
     </main>
