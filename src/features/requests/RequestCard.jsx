@@ -10,15 +10,14 @@ const RequestCard = ({ user }) => {
 
   return (
     <MemberCard
-      key={user?._id}
       user={sender}
       meta="Wants to connect"
       actions={[
         { value: "rejected", label: "Reject", variant: "quiet" },
         { value: "accepted", label: "Accept", variant: "primary" },
       ]}
-      onAction={(status, id) =>
-        api.post(`${API_ENDPOINTS.reviewRequest}/${status}/${id}`)
+      onAction={(status) =>
+        api.post(`${API_ENDPOINTS.reviewRequest}/${status}/${user._id}`)
       }
       onDismiss={() => dispatch(removeUserFomRequests(sender?._id))}
     />
