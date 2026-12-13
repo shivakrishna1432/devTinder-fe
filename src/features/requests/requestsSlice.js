@@ -11,7 +11,7 @@ const requestsSlice = createSlice({
     },
     removeUserFomRequests: (state, action) => {
       state.requests = state.requests.filter(
-        (request) => request.senderId._id !== action.payload,
+        (request) => request._id !== action.payload,
       );
     },
   },

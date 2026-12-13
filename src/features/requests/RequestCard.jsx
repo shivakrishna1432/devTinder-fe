@@ -19,7 +19,7 @@ const RequestCard = ({ user }) => {
       onAction={(status) =>
         api.post(`${API_ENDPOINTS.reviewRequest}/${status}/${user._id}`)
       }
-      onDismiss={() => dispatch(removeUserFomRequests(sender?._id))}
+      onDismiss={() => dispatch(removeUserFomRequests(user?._id))}
     />
   );
 };
